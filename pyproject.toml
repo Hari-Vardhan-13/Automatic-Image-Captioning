@@ -1,0 +1,11 @@
+[project]
+name = "automatic-image-captioning"
+version = "0.1.0"
+description = "Academic deep learning project for Automatic Image Caption Generation using CNN+LSTM and Vision Transformer+Text Decoder."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

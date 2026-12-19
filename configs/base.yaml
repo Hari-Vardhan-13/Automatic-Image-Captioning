@@ -1,0 +1,57 @@
+# Base configuration optimized for local training on NVIDIA RTX 2050 (4 GB VRAM)
+
+project:
+  name: "Automatic Image Caption Generation"
+  seed: 42
+
+hardware:
+  device: "auto"              # "auto" selects CUDA when available, else CPU
+  use_amp: true               # FP16 mixed precision to reduce 4 GB VRAM usage
+  num_workers: 0              # Safe default for Windows DataLoader compatibility
+  pin_memory: true            # Enabled automatically when CUDA is available
+
+paths:
+  raw_data_dir: "data/raw/flickr8k"
+  processed_data_dir: "data/processed"
+  checkpoints_dir: "checkpoints"
+  outputs_dir: "outputs"
+
+data:
+  dataset: "flickr8k"
+  image_size: 224
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  train_augmentation: false   # Keep disabled initially to avoid invalidating spatial/color captions
+  min_word_freq: 3
+  max_caption_length: 40      # Includes <start> and <end> tokens (covers >99% of Flickr8k captions)
+  special_tokens:
+    pad_token: "<pad>"
+    pad_id: 0
+    start_token: "<start>"
+    start_id: 1
+    end_token: "<end>"
+    end_id: 2
+    unk_token: "<unk>"
+    unk_id: 3
+
+dataloader:
+  batch_size: 16              # Primary batch size for 4 GB VRAM
+  fallback_batch_size: 8      # Configurable fallback if VRAM pressure increases
+  num_workers: 0              # Windows compatibility default
+  pin_memory: true
+
+training:
+  batch_size: 16              # Aligned with dataloader.batch_size
+  grad_accum_steps: 2         # Effective batch size 32 without extra VRAM overhead
+  freeze_encoder: true        # Freeze pretrained visual encoder initially
+  max_epochs: 20
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  grad_clip_norm: 5.0
+  early_stopping_patience: 4
+
+decoding:
+  strategy: "beam"            # "greedy" or "beam"
+  beam_size: 3
+  max_gen_length: 30

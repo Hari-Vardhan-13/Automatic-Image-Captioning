@@ -1,0 +1,34 @@
+# CaptionVision AI — Python Dependencies (Tested on Python 3.11.9)
+#
+# Recommended installation workflow:
+#   1. Create and activate a Python 3.11 virtual environment.
+#   2. Install PyTorch + Torchvision matching your hardware FIRST:
+#      - CPU-only (Windows / macOS / Linux):
+#          pip install "torch>=2.14.1,<2.15" "torchvision>=0.29.1,<0.30"
+#      - NVIDIA GPU (Windows / Linux, CUDA 12.6):
+#          pip install torch==2.14.1+cu126 torchvision==0.29.1+cu126 --index-url https://download.pytorch.org/whl/cu126
+#   3. Install the remaining dependencies:
+#          pip install -r requirements.txt
+#
+# Note: Un-suffixed PEP 440 bounds below allow both standard CPU wheels (2.14.1)
+# and CUDA-tagged wheels (2.14.1+cu126) without breaking cross-platform installs.
+
+# --- Core Runtime & Vision/Inference ---
+torch>=2.14.1,<2.15
+torchvision>=0.29.1,<0.30
+numpy==2.4.6
+pillow==13.0.0
+PyYAML==6.0.5
+
+# --- Streamlit Web Application ---
+streamlit==1.68.0
+
+# --- Training, Visualization & Evaluation (BLEU, METEOR, ROUGE-L) ---
+pandas==3.1.2
+matplotlib==3.11.2
+tqdm==4.70.2
+nltk==3.10.4
+rouge_score==0.1.2
+
+# --- Testing ---
+pytest==9.2.0

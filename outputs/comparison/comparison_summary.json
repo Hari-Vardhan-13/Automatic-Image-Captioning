@@ -1,0 +1,1025 @@
+{
+  "experimental_integrity": {
+    "all_checks_passed": true,
+    "checks": {
+      "vocab_identical_3478": true,
+      "identical_test_image_ids": true,
+      "num_test_images_equal": true,
+      "identical_5_reference_captions": true,
+      "identical_metric_definitions": true,
+      "validation_based_checkpoint_selection": true,
+      "validation_based_beam_selection": true,
+      "comparable_inference_benchmark": true,
+      "cnn_baseline_preserved_unmodified": true,
+      "official_splits_zero_overlap": true
+    },
+    "num_test_images": 1000,
+    "split_counts": {
+      "train": 6000,
+      "val": 1000,
+      "test": 1000
+    },
+    "vocab_fingerprint": {
+      "vocab_size": 3478,
+      "sha256": "6d249386b6b6a29b0bceac5b4d229ff0f8c512032135e53b41c1dd29dcb6e8fe"
+    },
+    "metric_settings": {
+      "tokenizer": "src.data.preprocessing.tokenize_caption",
+      "bleu_aggregation": "corpus_bleu with SmoothingFunction().method1 across 5 references",
+      "meteor_aggregation": "image-level mean of nltk.meteor_score (max across 5 references)",
+      "rouge_l_aggregation": "image-level mean of max F-measure across 5 references (use_stemmer=False)"
+    },
+    "documented_differences": {
+      "encoder_backbone": {
+        "cnn_lstm": "resnet50",
+        "vit_transformer": "vit_b_16"
+      },
+      "decoder_architecture": {
+        "cnn_lstm": "1-layer LSTM (hidden=512)",
+        "vit_transformer": "2-layer Transformer (heads=4, ffn=1024)"
+      },
+      "batch_size_and_accum": {
+        "cnn_lstm": "16 x 2 (eff=32)",
+        "vit_transformer": "8 x 4 (eff=32)"
+      },
+      "learning_rate": {
+        "cnn_lstm": 0.001,
+        "vit_transformer": 0.0003
+      },
+      "feature_cache": {
+        "cnn_lstm": "torch.float32 .pt tensors [N, 2048]",
+        "vit_transformer": "numpy float16 memmap .dat [N, 196, 768]"
+      },
+      "epochs_completed_and_best": {
+        "cnn_lstm": "11 (best=6, stopped_early=True)",
+        "vit_transformer": "30 (best=26, stopped_early=False)"
+      },
+      "preprocessing_and_precision": {
+        "cnn_lstm": "224x224 RGB ImageNet norm; FP16 AMP training, FP32 eval",
+        "vit_transformer": "224x224 RGB ImageNet norm; FP16 AMP training, FP32 eval"
+      }
+    }
+  },
+  "training_summary": {
+    "cnn_lstm": {
+      "best_epoch": 6,
+      "best_val_loss": 2.8196,
+      "epochs_completed": 11,
+      "stopped_early": true,
+      "total_duration_sec": 386.03
+    },
+    "vit_transformer": {
+      "best_epoch": 26,
+      "best_val_loss": 2.862,
+      "epochs_completed": 30,
+      "stopped_early": false,
+      "total_duration_sec": 9630.05
+    }
+  },
+  "test_metrics": {
+    "greedy": {
+      "bleu_1_pct": {
+        "cnn_lstm": 57.7,
+        "vit_transformer": 62.84,
+        "abs_diff": 5.14,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 8.91
+      },
+      "bleu_2_pct": {
+        "cnn_lstm": 39.55,
+        "vit_transformer": 45.27,
+        "abs_diff": 5.72,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 14.46
+      },
+      "bleu_3_pct": {
+        "cnn_lstm": 26.46,
+        "vit_transformer": 31.36,
+        "abs_diff": 4.9,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 18.52
+      },
+      "bleu_4_pct": {
+        "cnn_lstm": 17.58,
+        "vit_transformer": 21.15,
+        "abs_diff": 3.57,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 20.31
+      },
+      "meteor_pct": {
+        "cnn_lstm": 38.39,
+        "vit_transformer": 41.92,
+        "abs_diff": 3.53,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 9.2
+      },
+      "rouge_l_pct": {
+        "cnn_lstm": 42.34,
+        "vit_transformer": 45.65,
+        "abs_diff": 3.31,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 7.82
+      },
+      "avg_caption_length_words": {
+        "cnn_lstm": 10.4,
+        "vit_transformer": 10.15,
+        "abs_diff": -0.25,
+        "abs_diff_unit": "raw_units",
+        "relative_change_pct": -2.4
+      },
+      "repeated_bigram_rate_pct": {
+        "cnn_lstm": 8.7,
+        "vit_transformer": 14.8,
+        "abs_diff": 6.1,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 70.11
+      }
+    },
+    "beam": {
+      "bleu_1_pct": {
+        "cnn_lstm": 59.48,
+        "vit_transformer": 65.08,
+        "abs_diff": 5.6,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 9.41
+      },
+      "bleu_2_pct": {
+        "cnn_lstm": 41.67,
+        "vit_transformer": 47.26,
+        "abs_diff": 5.59,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 13.41
+      },
+      "bleu_3_pct": {
+        "cnn_lstm": 28.71,
+        "vit_transformer": 33.55,
+        "abs_diff": 4.84,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 16.86
+      },
+      "bleu_4_pct": {
+        "cnn_lstm": 19.61,
+        "vit_transformer": 23.23,
+        "abs_diff": 3.62,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 18.46
+      },
+      "meteor_pct": {
+        "cnn_lstm": 39.88,
+        "vit_transformer": 42.95,
+        "abs_diff": 3.07,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 7.7
+      },
+      "rouge_l_pct": {
+        "cnn_lstm": 43.24,
+        "vit_transformer": 46.56,
+        "abs_diff": 3.32,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 7.68
+      },
+      "avg_caption_length_words": {
+        "cnn_lstm": 10.2,
+        "vit_transformer": 9.79,
+        "abs_diff": -0.41,
+        "abs_diff_unit": "raw_units",
+        "relative_change_pct": -4.02
+      },
+      "repeated_bigram_rate_pct": {
+        "cnn_lstm": 3.2,
+        "vit_transformer": 9.2,
+        "abs_diff": 6.0,
+        "abs_diff_unit": "percentage_points",
+        "relative_change_pct": 187.5
+      }
+    }
+  },
+  "bootstrap_bleu4": {
+    "greedy": {
+      "n_images": 1000,
+      "n_bootstrap": 2000,
+      "seed": 42,
+      "cnn_lstm_bleu4": {
+        "point_pct": 17.58,
+        "ci95_low_pct": 16.41,
+        "ci95_high_pct": 18.78,
+        "boot_std_pct": 0.6
+      },
+      "vit_transformer_bleu4": {
+        "point_pct": 21.15,
+        "ci95_low_pct": 19.89,
+        "ci95_high_pct": 22.48,
+        "boot_std_pct": 0.67
+      },
+      "paired_diff_vit_minus_cnn_pp": {
+        "point_pct": 3.57,
+        "ci95_low_pct": 2.25,
+        "ci95_high_pct": 4.87,
+        "boot_std_pct": 0.68,
+        "excludes_zero": true,
+        "approx_two_sided_p": 0.0
+      }
+    },
+    "beam": {
+      "n_images": 1000,
+      "n_bootstrap": 2000,
+      "seed": 42,
+      "cnn_lstm_bleu4": {
+        "point_pct": 19.61,
+        "ci95_low_pct": 18.31,
+        "ci95_high_pct": 20.96,
+        "boot_std_pct": 0.67
+      },
+      "vit_transformer_bleu4": {
+        "point_pct": 23.23,
+        "ci95_low_pct": 21.9,
+        "ci95_high_pct": 24.58,
+        "boot_std_pct": 0.69
+      },
+      "paired_diff_vit_minus_cnn_pp": {
+        "point_pct": 3.61,
+        "ci95_low_pct": 2.24,
+        "ci95_high_pct": 4.95,
+        "boot_std_pct": 0.7,
+        "excludes_zero": true,
+        "approx_two_sided_p": 0.0
+      }
+    }
+  },
+  "efficiency": {
+    "cnn_lstm": {
+      "params": {
+        "total": 28547286,
+        "trainable": 5039254,
+        "frozen": 23508032
+      },
+      "checkpoint_mb": 147.69,
+      "checkpoint_bytes": 154861662,
+      "best_epoch": 6,
+      "epochs_completed": 11,
+      "stopped_early": true,
+      "cache_size_mb": 54.92,
+      "cache_size_gib": 0.054,
+      "cache_extraction_sec": 118.26,
+      "cache_dtype": "float32",
+      "epoch_timing": {
+        "all_epochs": {
+          "num_epochs": 11,
+          "total_sec": 379.52,
+          "mean_sec": 34.5,
+          "median_sec": 34.42,
+          "std_sec": 3.66,
+          "min_sec": 30.0,
+          "max_sec": 41.86,
+          "iqr_sec": 4.28
+        },
+        "anomalous_epochs": [],
+        "excluding_anomalous_epochs": {
+          "num_epochs": 11,
+          "total_sec": 379.52,
+          "mean_sec": 34.5,
+          "median_sec": 34.42,
+          "std_sec": 3.66,
+          "min_sec": 30.0,
+          "max_sec": 41.86,
+          "iqr_sec": 4.28
+        }
+      },
+      "train_peak_allocated_mb": 224.6,
+      "train_peak_reserved_mb": 262.0,
+      "benchmark": {
+        "note": "End-to-end single-image inference from disk (excludes cached-feature shortcuts).",
+        "num_benchmark_images": 32,
+        "max_length": 30,
+        "beam_width": 3,
+        "scenarios": [
+          {
+            "device": "cpu",
+            "method": "greedy",
+            "beam_width": null,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 809.7,
+            "preprocess_mean_ms": 7.66,
+            "generation_mean_ms": 105.98,
+            "total_mean_ms": 113.64,
+            "total_median_ms": 113.25,
+            "total_p95_ms": 124.86,
+            "images_per_sec": 8.8,
+            "gpu_peak_allocated_mb": 0.0,
+            "gpu_peak_reserved_mb": 0.0
+          },
+          {
+            "device": "cpu",
+            "method": "beam",
+            "beam_width": 3,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 809.7,
+            "preprocess_mean_ms": 7.64,
+            "generation_mean_ms": 184.37,
+            "total_mean_ms": 192.01,
+            "total_median_ms": 193.94,
+            "total_p95_ms": 238.52,
+            "images_per_sec": 5.21,
+            "gpu_peak_allocated_mb": 0.0,
+            "gpu_peak_reserved_mb": 0.0
+          },
+          {
+            "device": "cuda",
+            "method": "greedy",
+            "beam_width": null,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 904.46,
+            "preprocess_mean_ms": 8.52,
+            "generation_mean_ms": 34.17,
+            "total_mean_ms": 42.69,
+            "total_median_ms": 41.98,
+            "total_p95_ms": 50.12,
+            "images_per_sec": 23.43,
+            "gpu_peak_allocated_mb": 132.89,
+            "gpu_peak_reserved_mb": 168.0
+          },
+          {
+            "device": "cuda",
+            "method": "beam",
+            "beam_width": 3,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 904.46,
+            "preprocess_mean_ms": 7.72,
+            "generation_mean_ms": 50.33,
+            "total_mean_ms": 58.05,
+            "total_median_ms": 56.64,
+            "total_p95_ms": 68.99,
+            "images_per_sec": 17.23,
+            "gpu_peak_allocated_mb": 132.93,
+            "gpu_peak_reserved_mb": 168.0
+          }
+        ]
+      },
+      "bench_cpu_greedy": {
+        "device": "cpu",
+        "method": "greedy",
+        "beam_width": null,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 809.7,
+        "preprocess_mean_ms": 7.66,
+        "generation_mean_ms": 105.98,
+        "total_mean_ms": 113.64,
+        "total_median_ms": 113.25,
+        "total_p95_ms": 124.86,
+        "images_per_sec": 8.8,
+        "gpu_peak_allocated_mb": 0.0,
+        "gpu_peak_reserved_mb": 0.0
+      },
+      "bench_cpu_beam": {
+        "device": "cpu",
+        "method": "beam",
+        "beam_width": 3,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 809.7,
+        "preprocess_mean_ms": 7.64,
+        "generation_mean_ms": 184.37,
+        "total_mean_ms": 192.01,
+        "total_median_ms": 193.94,
+        "total_p95_ms": 238.52,
+        "images_per_sec": 5.21,
+        "gpu_peak_allocated_mb": 0.0,
+        "gpu_peak_reserved_mb": 0.0
+      },
+      "bench_cuda_greedy": {
+        "device": "cuda",
+        "method": "greedy",
+        "beam_width": null,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 904.46,
+        "preprocess_mean_ms": 8.52,
+        "generation_mean_ms": 34.17,
+        "total_mean_ms": 42.69,
+        "total_median_ms": 41.98,
+        "total_p95_ms": 50.12,
+        "images_per_sec": 23.43,
+        "gpu_peak_allocated_mb": 132.89,
+        "gpu_peak_reserved_mb": 168.0
+      },
+      "bench_cuda_beam": {
+        "device": "cuda",
+        "method": "beam",
+        "beam_width": 3,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 904.46,
+        "preprocess_mean_ms": 7.72,
+        "generation_mean_ms": 50.33,
+        "total_mean_ms": 58.05,
+        "total_median_ms": 56.64,
+        "total_p95_ms": 68.99,
+        "images_per_sec": 17.23,
+        "gpu_peak_allocated_mb": 132.93,
+        "gpu_peak_reserved_mb": 168.0
+      }
+    },
+    "vit_transformer": {
+      "params": {
+        "total": 89887126,
+        "trainable": 4088470,
+        "frozen": 85798656
+      },
+      "checkpoint_mb": 374.22,
+      "checkpoint_bytes": 392397949,
+      "best_epoch": 26,
+      "epochs_completed": 30,
+      "stopped_early": false,
+      "cache_size_mb": 2009.77,
+      "cache_size_gib": 1.963,
+      "cache_extraction_sec": 324.97,
+      "cache_dtype": "float16",
+      "epoch_timing": {
+        "all_epochs": {
+          "num_epochs": 30,
+          "total_sec": 9559.62,
+          "mean_sec": 318.65,
+          "median_sec": 179.46,
+          "std_sec": 461.87,
+          "min_sec": 127.55,
+          "max_sec": 2672.99,
+          "iqr_sec": 168.08
+        },
+        "anomalous_epochs": [
+          {
+            "epoch": 16,
+            "duration_sec": 2672.99,
+            "ratio_to_median": 14.9
+          }
+        ],
+        "excluding_anomalous_epochs": {
+          "num_epochs": 29,
+          "total_sec": 6886.63,
+          "mean_sec": 237.47,
+          "median_sec": 178.36,
+          "std_sec": 127.11,
+          "min_sec": 127.55,
+          "max_sec": 620.54,
+          "iqr_sec": 168.07
+        }
+      },
+      "train_peak_allocated_mb": 443.8,
+      "train_peak_reserved_mb": 496.0,
+      "benchmark": {
+        "note": "End-to-end single-image inference from disk (excludes cached-feature shortcuts).",
+        "num_benchmark_images": 32,
+        "max_length": 30,
+        "beam_width": 3,
+        "scenarios": [
+          {
+            "device": "cpu",
+            "method": "greedy",
+            "beam_width": null,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 1499.26,
+            "preprocess_mean_ms": 8.03,
+            "generation_mean_ms": 334.72,
+            "total_mean_ms": 342.74,
+            "total_median_ms": 333.73,
+            "total_p95_ms": 397.05,
+            "images_per_sec": 2.92,
+            "gpu_peak_allocated_mb": 0.0,
+            "gpu_peak_reserved_mb": 0.0
+          },
+          {
+            "device": "cpu",
+            "method": "beam",
+            "beam_width": 3,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 1499.26,
+            "preprocess_mean_ms": 7.37,
+            "generation_mean_ms": 363.53,
+            "total_mean_ms": 370.9,
+            "total_median_ms": 365.21,
+            "total_p95_ms": 416.32,
+            "images_per_sec": 2.7,
+            "gpu_peak_allocated_mb": 0.0,
+            "gpu_peak_reserved_mb": 0.0
+          },
+          {
+            "device": "cuda",
+            "method": "greedy",
+            "beam_width": null,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 1879.55,
+            "preprocess_mean_ms": 7.54,
+            "generation_mean_ms": 82.65,
+            "total_mean_ms": 90.2,
+            "total_median_ms": 84.36,
+            "total_p95_ms": 137.15,
+            "images_per_sec": 11.09,
+            "gpu_peak_allocated_mb": 359.78,
+            "gpu_peak_reserved_mb": 416.0
+          },
+          {
+            "device": "cuda",
+            "method": "beam",
+            "beam_width": 3,
+            "num_images": 32,
+            "warmup_runs": 5,
+            "model_load_time_ms": 1879.55,
+            "preprocess_mean_ms": 7.5,
+            "generation_mean_ms": 102.36,
+            "total_mean_ms": 109.86,
+            "total_median_ms": 104.43,
+            "total_p95_ms": 157.78,
+            "images_per_sec": 9.1,
+            "gpu_peak_allocated_mb": 359.78,
+            "gpu_peak_reserved_mb": 416.0
+          }
+        ]
+      },
+      "bench_cpu_greedy": {
+        "device": "cpu",
+        "method": "greedy",
+        "beam_width": null,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 1499.26,
+        "preprocess_mean_ms": 8.03,
+        "generation_mean_ms": 334.72,
+        "total_mean_ms": 342.74,
+        "total_median_ms": 333.73,
+        "total_p95_ms": 397.05,
+        "images_per_sec": 2.92,
+        "gpu_peak_allocated_mb": 0.0,
+        "gpu_peak_reserved_mb": 0.0
+      },
+      "bench_cpu_beam": {
+        "device": "cpu",
+        "method": "beam",
+        "beam_width": 3,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 1499.26,
+        "preprocess_mean_ms": 7.37,
+        "generation_mean_ms": 363.53,
+        "total_mean_ms": 370.9,
+        "total_median_ms": 365.21,
+        "total_p95_ms": 416.32,
+        "images_per_sec": 2.7,
+        "gpu_peak_allocated_mb": 0.0,
+        "gpu_peak_reserved_mb": 0.0
+      },
+      "bench_cuda_greedy": {
+        "device": "cuda",
+        "method": "greedy",
+        "beam_width": null,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 1879.55,
+        "preprocess_mean_ms": 7.54,
+        "generation_mean_ms": 82.65,
+        "total_mean_ms": 90.2,
+        "total_median_ms": 84.36,
+        "total_p95_ms": 137.15,
+        "images_per_sec": 11.09,
+        "gpu_peak_allocated_mb": 359.78,
+        "gpu_peak_reserved_mb": 416.0
+      },
+      "bench_cuda_beam": {
+        "device": "cuda",
+        "method": "beam",
+        "beam_width": 3,
+        "num_images": 32,
+        "warmup_runs": 5,
+        "model_load_time_ms": 1879.55,
+        "preprocess_mean_ms": 7.5,
+        "generation_mean_ms": 102.36,
+        "total_mean_ms": 109.86,
+        "total_median_ms": 104.43,
+        "total_p95_ms": 157.78,
+        "images_per_sec": 9.1,
+        "gpu_peak_allocated_mb": 359.78,
+        "gpu_peak_reserved_mb": 416.0
+      }
+    }
+  },
+  "qualitative_comparison": [
+    {
+      "image_id": "3339140382_2e49bc324a.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Both Fail (Out-of-Domain Perspective)",
+      "visual_note": "Three skydivers above clouds; blue sky & white clouds mislead CNN ('surfing') and ViT ('snowboarder').",
+      "cnn_lstm_beam": "a man in a black wetsuit is surfing",
+      "vit_transformer_beam": "a snowboarder jumps over the snow",
+      "cnn_lstm_greedy": "a man is jumping in the air on a snowboard",
+      "vit_transformer_greedy": "a snowboarder jumps over the snow",
+      "reference_captions": [
+        "A three person sky dive team in the air performing a stunt .",
+        "Three people , wearing parachutes , are free-falling together through the sky .",
+        "Three skydivers are in formation above the clouds .",
+        "Trio of skydivers holding hands in sky .",
+        "Two people are parachuting over white clouds ."
+      ]
+    },
+    {
+      "image_id": "2064790732_219e52e19c.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Both Partially Ground Crowd",
+      "visual_note": "Shirtless toddler running/dancing before street crowd; CNN captures group/stage, ViT hallucinates basketball.",
+      "cnn_lstm_beam": "a group of children are playing on a stage",
+      "vit_transformer_beam": "a group of young boys playing basketball on the street",
+      "cnn_lstm_greedy": "a group of children are playing in a",
+      "vit_transformer_greedy": "a group of children are playing on a street",
+      "reference_captions": [
+        "A boy without a shirt is running in the street while several people stand behind him .",
+        "A little boy dances with a group of people behind him on a city street .",
+        "A small boy dances on the concrete surrounded by adults .",
+        "The little boy wearing no shirt is running by a crowd of people .",
+        "The shirtless little boy is walking around adults ."
+      ]
+    },
+    {
+      "image_id": "1282392036_5a0328eb86.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Partial Scene / Costume Recognition",
+      "visual_note": "Women in colorful Renaissance costumes with child by cart on grass; both capture crowd/dressed-up scene partially.",
+      "cnn_lstm_beam": "a girl in a pink dress is standing in front of a crowd",
+      "vit_transformer_beam": "a group of people dressed in red dresses are sitting on a grassy field",
+      "cnn_lstm_greedy": "a girl in a pink dress is standing on a sidewalk",
+      "vit_transformer_greedy": "a group of people in a red dress and white dress are sitting on a field",
+      "reference_captions": [
+        "A group of people in costume at a renaissance fair .",
+        "People in costume at a renaissance fair .",
+        "Two woman in colorful costumes look at a little girl wearing a brown vest .",
+        "two women and a child are sitting by a cart of arrows in front of a booth at a medieval Fayre .",
+        "Two women crouch near a small child at a medieval fair ."
+      ]
+    },
+    {
+      "image_id": "3521374954_37371b49a4.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Both Fail (Uncommon Object)",
+      "visual_note": "Laughing toddler and boy playing a large drum indoors; both fail completely ('eating a peach' vs 'sitting on a horse').",
+      "cnn_lstm_beam": "a little girl in a blue dress is eating a peach",
+      "vit_transformer_beam": "a little girl is sitting on a horse",
+      "cnn_lstm_greedy": "a baby in a blue shirt is eating a peach",
+      "vit_transformer_greedy": "a little girl is sitting on a horse and playing a carnival ride",
+      "reference_captions": [
+        "A baby girl and little boy are standing next to a guitar and a drum .",
+        "A young laughing girl and a boy are playing on a big drum .",
+        "Two little kids are beating on a bongo drum .",
+        "Two small children with blonde hair are playing a drum , one is smiling .",
+        "Two young children are playing with a drum ."
+      ]
+    },
+    {
+      "image_id": "2529116152_4331dabf50.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Both Fail (Extreme Pose)",
+      "visual_note": "Man breakdancing on one palm in front of yellow building; both hallucinate standard sports ('rock wall' vs 'skateboard').",
+      "cnn_lstm_beam": "a man in a white shirt and jeans is climbing a rock wall",
+      "vit_transformer_beam": "a man in a black shirt is standing on a skateboard",
+      "cnn_lstm_greedy": "a man in a white shirt and jeans is standing on a rock",
+      "vit_transformer_greedy": "a man in a black shirt is standing on a skateboard",
+      "reference_captions": [
+        "A darked skinned male is standing on one palm in front of a yellow building .",
+        "a man break dances .",
+        "A man holding himself with one arm i front of a store .",
+        "A young man jumps on a table .",
+        "This black man appears to be break dancing on the pavement ."
+      ]
+    },
+    {
+      "image_id": "2470486377_c3a39ccb7b.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Omitted Detail & ViT Repetition",
+      "visual_note": "Boy in black hoodie punching yellow bag held by boy in blue hoodie; ViT repeats 'a blue shirt', both miss bag.",
+      "cnn_lstm_beam": "a man and a woman are standing in a field",
+      "vit_transformer_beam": "a man in a blue shirt and a blue shirt is standing in a field",
+      "cnn_lstm_greedy": "a man and a woman are standing in a field",
+      "vit_transformer_greedy": "a man in a blue shirt and a blue shirt is holding a baby and holding a baby",
+      "reference_captions": [
+        "A boy in a black shirt punches a yellow punching bag while a boy in a blue sweatshirt holds the bag .",
+        "Many children playing outside in the grass practicing punching .",
+        "Some kids play outside on a nice day .",
+        "The boy in the black sweatshirt is hitting the yellow object held by the boy in the blue sweatshirt .",
+        "Two boys talk on a field near palm trees ."
+      ]
+    },
+    {
+      "image_id": "241347760_d44c8d3a01.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Both Hallucinate Prior",
+      "visual_note": "Portrait of Sooners #28 football player on sideline; CNN hallucinates 'holding a football', ViT hallucinates 'being tackled'.",
+      "cnn_lstm_beam": "a football player in a red and white uniform is holding a football",
+      "vit_transformer_beam": "a football player in a red uniform is being tackled",
+      "cnn_lstm_greedy": "a football player in a red and white uniform is holding a football",
+      "vit_transformer_greedy": "a football player in a red uniform is wearing a red uniform and white uniform",
+      "reference_captions": [
+        "A man is wearing a Sooners red football shirt and helmet .",
+        "A Oklahoma Sooners football player wearing his jersey number 28 .",
+        "A Sooners football player weas the number 28 and black armbands .",
+        "Guy in red and white football uniform",
+        "The American footballer is wearing a red and white strip ."
+      ]
+    },
+    {
+      "image_id": "2170222061_e8bce4a32d.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Omitted Secondary Subject",
+      "visual_note": "Small speckled dog leaping behind a cow's tail on grass; both identify dog on grass while missing the cow.",
+      "cnn_lstm_beam": "a small brown and white dog is running through the grass",
+      "vit_transformer_beam": "a brown and white dog is running on the grass",
+      "cnn_lstm_greedy": "a small dog chases a small dog",
+      "vit_transformer_greedy": "two dogs are running through the grass",
+      "reference_captions": [
+        "A dog biting the tail of a cow .",
+        "A dog chasing an animals tail on the grass .",
+        "A small animal leaps behind a larger animal , the larger animal 's tail obscuring the smaller one 's face .",
+        "A small dog chases after a large brown cow .",
+        "A tan animal is being swatted in the face by a brown and white bull ."
+      ]
+    },
+    {
+      "image_id": "3507076266_8b17993fbb.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Incorrect Action (Leading vs Riding)",
+      "visual_note": "Man in brown tweed jacket walking/leading a black draft horse; both misread leading beside the horse as riding/running on it.",
+      "cnn_lstm_beam": "a horse and rider are riding horses",
+      "vit_transformer_beam": "a man in a black jacket is running on a horse",
+      "cnn_lstm_greedy": "a horse and rider are riding horses",
+      "vit_transformer_greedy": "a man in a black shirt and a brown horse is running on a horse",
+      "reference_captions": [
+        "A man in a brown jacket is leading a black shire horse .",
+        "A man walking a large black horse .",
+        "Man in brown jacket leading black horse",
+        "Man leads a black show horse as crowd observes .",
+        "The man is walking with a draft horse"
+      ]
+    },
+    {
+      "image_id": "197504190_fd1fc3d4b7.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Transformer Better (Activity & Count)",
+      "visual_note": "Two boys playing with a soccer ball on sunlit park grass; ViT identifies two people playing soccer, CNN sees only standing.",
+      "cnn_lstm_beam": "a man and a woman are standing in a field",
+      "vit_transformer_beam": "two men are playing soccer in a field",
+      "cnn_lstm_greedy": "a man is standing in front of a white building",
+      "vit_transformer_greedy": "a man and a woman are playing soccer in a field",
+      "reference_captions": [
+        "Two boys in a field kicking a soccer ball .",
+        "Two children are playing with a soccer ball on grass .",
+        "Two children playing with a ball on the grass .",
+        "Two children play soccer in the park .",
+        "Two little boys are playing outside with their soccer ball on the green grass ."
+      ]
+    },
+    {
+      "image_id": "3411393875_a9ff73c67a.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "CNN-LSTM Better (Truncated ViT)",
+      "visual_note": "Man in red 'Espana' shirt and woman in black shirt posing; CNN describes posing accurately, ViT confuses genders & truncates.",
+      "cnn_lstm_beam": "a man and a woman are posing for a picture",
+      "vit_transformer_beam": "two women in red shirts and white shirts are standing in front of a",
+      "cnn_lstm_greedy": "a man and a woman are standing together",
+      "vit_transformer_greedy": "two women in red shirts and white shirts are standing in front of a woman",
+      "reference_captions": [
+        "A man in a red shirt standing next to a woman in a black shirt with a car in the background .",
+        "A man in a red shirt that says ' Espana ' and a girl with purple streaks in her hair are smiling .",
+        "A man with a red Spain shirt and a woman with purple streaks in her hair .",
+        "The man and lady pose for a picture .",
+        "The man is wearing a red shirt , while the woman standing with him has purple streaks in her hair ."
+      ]
+    },
+    {
+      "image_id": "3518126579_e70e0cbb2b.jpg",
+      "selection_source": "Random (seed=42)",
+      "category": "Both Fail (Rare Object: Unicycle)",
+      "visual_note": "Man riding a unicycle down outdoor stone stairs; both mistake the unicycle for a skateboard.",
+      "cnn_lstm_beam": "a boy in a red shirt is skateboarding on a skateboard",
+      "vit_transformer_beam": "a boy rides a skateboard down a handrail",
+      "cnn_lstm_greedy": "a boy is skateboarding on a skateboard",
+      "vit_transformer_greedy": "a boy rides a skateboard down a railing",
+      "reference_captions": [
+        "A guy riding something down steps .",
+        "A man skates down a long outdoor stairway .",
+        "A young man attempts to ride a unicycle down an outdoor stairway stained with moss .",
+        "the man is pedaling the tiny bike down the steps .",
+        "Two men walk down a stone stairway , one is riding a unicycle ."
+      ]
+    },
+    {
+      "image_id": "2677656448_6b7e7702af.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Both Perform Well",
+      "visual_note": "Brown-and-white dog swimming in blue pool; both capture dog & pool (ViT shifts brown to black).",
+      "cnn_lstm_beam": "a white and brown dog is swimming in a pool",
+      "vit_transformer_beam": "a black and white dog is playing in a pool",
+      "cnn_lstm_greedy": "a dog is swimming in a pool",
+      "vit_transformer_greedy": "a dog is jumping into a pool",
+      "reference_captions": [
+        "a brown and white dog swimming towards some in the pool",
+        "A dog in a swimming pool swims toward sombody we cannot see .",
+        "A dog swims in a pool near a person .",
+        "Small dog is paddling through the water in a pool .",
+        "The small brown and white dog is in the pool ."
+      ]
+    },
+    {
+      "image_id": "3072172967_630e9c69d0.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Both Perform Well",
+      "visual_note": "Four indoor basketball players competing; both identify group & sport (miss exact count 4).",
+      "cnn_lstm_beam": "a group of men play basketball",
+      "vit_transformer_beam": "a group of basketball players playing basketball",
+      "cnn_lstm_greedy": "a group of men play basketball",
+      "vit_transformer_greedy": "a basketball player in a white uniform is challenging the ball",
+      "reference_captions": [
+        "A player from the white and green highschool team dribbles down court defended by a player from the other team .",
+        "Four basketball players in action .",
+        "Four men playing basketball , two from each team .",
+        "Two boys in green and white uniforms play basketball with two boys in blue and white uniforms .",
+        "Young men playing basketball in a competition ."
+      ]
+    },
+    {
+      "image_id": "1167669558_87a8a467d6.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Transformer Better (Attribute)",
+      "visual_note": "Man in bright yellow t-shirt grimacing; ViT gets yellow shirt & gaze, CNN hallucinates black shirt + sunglasses.",
+      "cnn_lstm_beam": "a man in a black shirt and sunglasses",
+      "vit_transformer_beam": "a man in a yellow shirt is looking at the camera",
+      "cnn_lstm_greedy": "a man with a mohawk and a white shirt and blue jeans is holding a cup",
+      "vit_transformer_greedy": "a man in a yellow shirt is looking at a microphone",
+      "reference_captions": [
+        "A man in yellow grimaces .",
+        "a man wearing a yellow shirt with a dramatic look on his face",
+        "The man in the yellow t-shirt is pulling a large grin on his face .",
+        "There is a man , wearing a yellow shirt , and grimacing .",
+        "This man is smiling very big at the camera ."
+      ]
+    },
+    {
+      "image_id": "447111935_5af98563e3.jpg",
+      "selection_source": "Diagnostic",
+      "category": "CNN-LSTM Better & ViT Repetition",
+      "visual_note": "Two greyhounds in sweaters playing on grass; CNN gets exact count & action, ViT merges colors & repeats 'blue jacket'.",
+      "cnn_lstm_beam": "two dogs are playing in a field",
+      "vit_transformer_beam": "a black and white dog wearing a blue jacket is wearing a blue jacket",
+      "cnn_lstm_greedy": "two dogs are playing together in the grass",
+      "vit_transformer_greedy": "two dogs are running in a field",
+      "reference_captions": [
+        "The two greyhound dogs wearing sweaters are playing in the grass .",
+        "Two dogs play in the grass .",
+        "Two dogs wearing shirts play in the green grass .",
+        "Two dogs wearing sweaters play in a field .",
+        "Two dogs wearing sweaters play in the grass ."
+      ]
+    },
+    {
+      "image_id": "435827376_4384c3005a.jpg",
+      "selection_source": "Diagnostic",
+      "category": "CNN-LSTM Better (Scene Grounding)",
+      "visual_note": "Couple carrying bags down a street; CNN gets walking down city street, ViT hallucinates three children.",
+      "cnn_lstm_beam": "a group of people are walking down a city street",
+      "vit_transformer_beam": "three children are standing in front of a building",
+      "cnn_lstm_greedy": "a man and woman are walking down a city street",
+      "vit_transformer_greedy": "three children are walking on a sidewalk",
+      "reference_captions": [
+        "a couple walking down the street carrying bags",
+        "A man and a woman are carrying bags down an empty street .",
+        "A man and a woman walking down a street , carrying luggage .",
+        "Two people carrying various items walking down a city street .",
+        "Two people carry their bags down an unpaved road ."
+      ]
+    },
+    {
+      "image_id": "2676764246_c58205a365.jpg",
+      "selection_source": "Diagnostic",
+      "category": "CNN-LSTM Better (Count) / ViT Action",
+      "visual_note": "Three muzzled greyhounds racing on dirt track; CNN counts three accurately, ViT captures 'race'.",
+      "cnn_lstm_beam": "three dogs are running on the sand",
+      "vit_transformer_beam": "a group of dogs race through the sand",
+      "cnn_lstm_greedy": "two dogs are running on the sand",
+      "vit_transformer_greedy": "two dogs are running through the sand",
+      "reference_captions": [
+        "The greyhounds are running quickly in this race .",
+        "Three dogs racing on racetrack",
+        "Three dogs running on a racing track .",
+        "Three greyhounds racing on a track",
+        "Three racing dogs with masks on their mouths ."
+      ]
+    },
+    {
+      "image_id": "1258913059_07c613f7ff.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Hallucinated Object & Miscount",
+      "visual_note": "Three people at outdoor picnic table under umbrella; ViT hallucinates 'shopping cart', both undercount.",
+      "cnn_lstm_beam": "two people sit on a bench in front of a building",
+      "vit_transformer_beam": "a man is sitting on a bench with a shopping cart in front of a white building",
+      "cnn_lstm_greedy": "a woman in a blue shirt is sitting on a bench",
+      "vit_transformer_greedy": "a man sits on a bench with a shopping cart in front of a red white building",
+      "reference_captions": [
+        "A couple of people sit outdoors at a table with an umbrella and talk .",
+        "Three people are sitting at an outside picnic bench with an umbrella .",
+        "Three people sit at an outdoor cafe .",
+        "Three people sit at an outdoor table in front of a building painted like the Union Jack .",
+        "Three people sit at a picnic table outside of a building painted like a union jack ."
+      ]
+    },
+    {
+      "image_id": "2847615962_c330bded6e.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Both Fail (Unusual Pose)",
+      "visual_note": "Spotted dog upside-down on porch mattress; CNN hallucinates 'climbing up a tree', ViT predicts 'jumping on the ground'.",
+      "cnn_lstm_beam": "a black and white dog is climbing up a tree",
+      "vit_transformer_beam": "a dog is jumping on the ground",
+      "cnn_lstm_greedy": "a black and white dog is climbing up a tree",
+      "vit_transformer_greedy": "a dog is jumping on a bed",
+      "reference_captions": [
+        "A dog lays on a mattress on the porch .",
+        "A dog rolls on a mattress placed on a porch and scratches his back .",
+        "A spotted dog rolling over on a pad placed on a porch .",
+        "A white dog rolling on its back on a porch .",
+        "The spotted dog rolls on its back ."
+      ]
+    },
+    {
+      "image_id": "280706862_14c30d734a.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Omitted Small Detail",
+      "visual_note": "Black dog exiting water with white ball in mouth; both omit the prominent white ball.",
+      "cnn_lstm_beam": "a black dog runs through the water",
+      "vit_transformer_beam": "a black dog is running through the sand",
+      "cnn_lstm_greedy": "a black dog is running through the water",
+      "vit_transformer_greedy": "a black dog is running through the sand",
+      "reference_captions": [
+        "A black dog emerges from the water onto the sand , holding a white object in its mouth .",
+        "A black dog emerges from the water with a white ball in its mouth .",
+        "A black dog on a beach carrying a ball in its mouth .",
+        "a black dog walking out of the water with a white ball in his mouth .",
+        "The black dog jumps out of the water with something in its mouth ."
+      ]
+    },
+    {
+      "image_id": "3462454965_a481809cea.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Miscounted & Phrase Repetition",
+      "visual_note": "Three dark dogs running across scrubby grass by a pond; CNN repeats 'a black dog', ViT undercounts ('two') & adds 'woods'.",
+      "cnn_lstm_beam": "a black dog and a black dog are running through the grass",
+      "vit_transformer_beam": "two black dogs are running through the woods",
+      "cnn_lstm_greedy": "a black dog and a black dog are running through the grass",
+      "vit_transformer_greedy": "two dogs are running through the water",
+      "reference_captions": [
+        "A group of dogs runs beside a pond through a field .",
+        "several multicolored dogs running through the grass .",
+        "Three black dogs , two with tan markings , are running along grass .",
+        "Three dogs running through a field .",
+        "Three dogs run on scrubby grass , a lake and picnic table nearby ."
+      ]
+    },
+    {
+      "image_id": "2309860995_c2e2a0feeb.jpg",
+      "selection_source": "Diagnostic",
+      "category": "Transformer Repetition & Binding Error",
+      "visual_note": "Woman in black coat facing camera with man in blue shirt behind; ViT binds 'blue' to her jacket and repeats 3x.",
+      "cnn_lstm_beam": "a man in a black jacket is standing in front of a brick wall",
+      "vit_transformer_beam": "a woman wearing a blue jacket and a blue jacket is wearing a blue jacket",
+      "cnn_lstm_greedy": "a man in a black jacket is standing in front of a brick wall",
+      "vit_transformer_greedy": "a man in a blue jacket and a blue jacket is standing in front of a white building",
+      "reference_captions": [
+        "a woman in a black overcoat and red hair with man in white walking behind her",
+        "A woman wearing a black coat and sunglasses is standing in front of a man walking away with a backpack .",
+        "A woman wears sunglasses and a black coat as she walks .",
+        "There is a woman in a black jacket and sunglasses and a man in a white shirt with his back turned .",
+        "The woman in the dark coat is facing the camera , while the man in the blue shirt faces away ."
+      ]
+    }
+  ],
+  "artifacts": {
+    "model_comparison_csv": "outputs\\comparison\\model_comparison.csv",
+    "caption_metrics_comparison_csv": "outputs\\comparison\\caption_metrics_comparison.csv",
+    "computational_efficiency_csv": "outputs\\comparison\\computational_efficiency.csv",
+    "training_time_analysis_csv": "outputs\\comparison\\training_time_analysis.csv",
+    "comparative_analysis_md": "outputs\\comparison\\comparative_analysis.md",
+    "caption_quality_comparison_png": "outputs\\comparison\\caption_quality_comparison.png",
+    "training_loss_comparison_png": "outputs\\comparison\\training_loss_comparison.png",
+    "validation_loss_comparison_png": "outputs\\comparison\\validation_loss_comparison.png",
+    "validation_bleu4_comparison_png": "outputs\\comparison\\validation_bleu4_comparison.png",
+    "learning_rate_comparison_png": "outputs\\comparison\\learning_rate_comparison.png",
+    "training_duration_comparison_png": "outputs\\comparison\\training_duration_comparison.png",
+    "epoch_duration_analysis_png": "outputs\\comparison\\epoch_duration_analysis.png",
+    "parameter_comparison_png": "outputs\\comparison\\parameter_comparison.png",
+    "gpu_memory_comparison_png": "outputs\\comparison\\gpu_memory_comparison.png",
+    "inference_latency_comparison_png": "outputs\\comparison\\inference_latency_comparison.png",
+    "inference_throughput_comparison_png": "outputs\\comparison\\inference_throughput_comparison.png",
+    "checkpoint_size_comparison_png": "outputs\\comparison\\checkpoint_size_comparison.png",
+    "quality_latency_tradeoff_png": "outputs\\comparison\\quality_latency_tradeoff.png",
+    "qualitative_comparison_png": "outputs\\comparison\\qualitative_comparison.png"
+  }
+}

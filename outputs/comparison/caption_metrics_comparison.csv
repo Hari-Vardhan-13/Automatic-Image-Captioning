@@ -1,0 +1,17 @@
+decoding_method,metric,cnn_lstm,vit_transformer,abs_diff,abs_diff_unit,relative_change_pct
+greedy,BLEU-1 (%),57.7,62.84,5.14,percentage_points,8.91
+greedy,BLEU-2 (%),39.55,45.27,5.72,percentage_points,14.46
+greedy,BLEU-3 (%),26.46,31.36,4.9,percentage_points,18.52
+greedy,BLEU-4 (%),17.58,21.15,3.57,percentage_points,20.31
+greedy,METEOR (%),38.39,41.92,3.53,percentage_points,9.2
+greedy,ROUGE-L (%),42.34,45.65,3.31,percentage_points,7.82
+greedy,Avg Caption Length (words),10.4,10.15,-0.25,raw_units,-2.4
+greedy,Repeated-Bigram Rate (%),8.7,14.8,6.1,percentage_points,70.11
+beam,BLEU-1 (%),59.48,65.08,5.6,percentage_points,9.41
+beam,BLEU-2 (%),41.67,47.26,5.59,percentage_points,13.41
+beam,BLEU-3 (%),28.71,33.55,4.84,percentage_points,16.86
+beam,BLEU-4 (%),19.61,23.23,3.62,percentage_points,18.46
+beam,METEOR (%),39.88,42.95,3.07,percentage_points,7.7
+beam,ROUGE-L (%),43.24,46.56,3.32,percentage_points,7.68
+beam,Avg Caption Length (words),10.2,9.79,-0.41,raw_units,-4.02
+beam,Repeated-Bigram Rate (%),3.2,9.2,6.0,percentage_points,187.5

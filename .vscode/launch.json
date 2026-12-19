@@ -1,0 +1,322 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Verify Environment",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/verify_env.py",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Run Flickr8k EDA",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/explore_data.py",
+            "args": [
+                "--raw-dir",
+                "data/raw/flickr8k",
+                "--output-dir",
+                "outputs/eda"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Run Data Preprocessing",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/prepare_data.py",
+            "args": [
+                "--config",
+                "configs/base.yaml"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Run Model Verification",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/verify_model.py",
+            "args": [
+                "--config",
+                "configs/cnn_lstm.yaml"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Cache CNN Features",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/cache_features.py",
+            "args": [
+                "--config",
+                "configs/cnn_lstm.yaml",
+                "--batch-size",
+                "32"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Training Smoke Test",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train_cnn_lstm.py",
+            "args": [
+                "--config",
+                "configs/cnn_lstm.yaml",
+                "--smoke-test"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Train CNN-LSTM",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train_cnn_lstm.py",
+            "args": [
+                "--config",
+                "configs/cnn_lstm.yaml",
+                "--verify-before-train"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Resume CNN-LSTM Training",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train_cnn_lstm.py",
+            "args": [
+                "--config",
+                "configs/cnn_lstm.yaml",
+                "--resume",
+                "checkpoints/cnn_lstm/latest_model.pth"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Evaluate CNN-LSTM",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/evaluate_model.py",
+            "args": [
+                "--checkpoint",
+                "checkpoints/cnn_lstm/best_model.pth",
+                "--output-dir",
+                "outputs/cnn_lstm/evaluation"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Verify ViT Model",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/verify_vit_model.py",
+            "args": [
+                "--config",
+                "configs/vit_transformer.yaml"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Cache ViT Features",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/cache_vit_features.py",
+            "args": [
+                "--config",
+                "configs/vit_transformer.yaml"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Train ViT-Transformer",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train_vit_transformer.py",
+            "args": [
+                "--config",
+                "configs/vit_transformer.yaml"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Resume ViT-Transformer Training",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train_vit_transformer.py",
+            "args": [
+                "--config",
+                "configs/vit_transformer.yaml",
+                "--resume",
+                "checkpoints/vit_transformer/latest_model.pth"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Evaluate ViT-Transformer",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/evaluate_model.py",
+            "args": [
+                "--checkpoint",
+                "checkpoints/vit_transformer/best_model.pth",
+                "--output-dir",
+                "outputs/vit_transformer/evaluation"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Compare Captioning Models",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/compare_models.py",
+            "args": [
+                "--output-dir",
+                "outputs/comparison"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Predict Caption with ViT",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/predict_caption.py",
+            "args": [
+                "--arch",
+                "vit_transformer",
+                "--checkpoint",
+                "checkpoints/vit_transformer/best_model.pth",
+                "--image",
+                "data/raw/flickr8k/Flicker8k_Dataset/2677656448_6b7e7702af.jpg",
+                "--method",
+                "beam",
+                "--beam-width",
+                "3"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Predict Image Caption",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/predict_caption.py",
+            "args": [
+                "--image",
+                "data/raw/flickr8k/Flicker8k_Dataset/2677656448_6b7e7702af.jpg",
+                "--method",
+                "beam",
+                "--beam-width",
+                "3"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Run Inference Benchmark",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/benchmark_inference.py",
+            "args": [
+                "--checkpoint",
+                "checkpoints/cnn_lstm/best_model.pth",
+                "--beam-width",
+                "3"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Run Pytest",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "-v"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Launch CaptionVision AI",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "app/streamlit_app.py"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Run Streamlit App",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "app/streamlit_app.py"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        }
+    ]
+}

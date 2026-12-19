@@ -1,0 +1,86 @@
+# ViT-B/16 + Transformer Text Decoder Configuration
+# Vocabulary size is loaded dynamically from paths.vocab_path.
+
+project:
+  name: "Automatic Image Caption Generation - ViT+Transformer"
+  seed: 42
+
+model:
+  type: "vit_transformer"
+
+hardware:
+  device: "auto"
+  use_amp: true
+  num_workers: 0
+  pin_memory: true
+
+paths:
+  raw_data_dir: "data/raw/flickr8k"
+  processed_data_dir: "data/processed"
+  feature_cache_dir: "data/processed/features/vit_b16"
+  vocab_path: "data/processed/vocab.json"
+  train_manifest: "data/processed/train_manifest.json"
+  val_manifest: "data/processed/val_manifest.json"
+  test_manifest: "data/processed/test_manifest.json"
+  checkpoints_dir: "checkpoints/vit_transformer"
+  outputs_dir: "outputs"
+
+data:
+  dataset: "flickr8k"
+  image_size: 224
+  patch_size: 16
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  train_augmentation: false
+  min_word_freq: 3
+  max_caption_length: 40
+
+encoder:
+  backbone: "vit_b_16"
+  weights: "ImageNet"
+  pretrained: true
+  freeze_backbone: true
+  feature_dim: 768
+  num_patch_tokens: 196
+
+decoder:
+  embed_dim: 256
+  num_layers: 2
+  num_heads: 4
+  ffn_dim: 1024
+  dropout: 0.3
+
+loss:
+  label_smoothing: 0.0
+
+dataloader:
+  batch_size: 8
+  fallback_batch_size: 4
+  num_workers: 0
+  pin_memory: true
+
+training:
+  optimizer: "AdamW"
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  max_epochs: 30
+  batch_size: 8
+  fallback_batch_size: 4
+  grad_accum_steps: 4         # Effective batch size 32 (8 * 4) matching CNN-LSTM
+  grad_clip_norm: 1.0
+  early_stopping_patience: 5
+  use_amp: true
+  use_feature_cache: true
+  feature_cache_dtype: "float16"   # Disk-efficient memmap/shard storage (~1.97 GiB vs ~3.93 GiB FP32)
+  eval_bleu_every_n_epochs: 1
+  scheduler:
+    type: "ReduceLROnPlateau"
+    factor: 0.5
+    patience: 2
+
+decoding:
+  strategy: "beam"
+  beam_width: 3
+  max_gen_length: 30
+  length_penalty: 0.7

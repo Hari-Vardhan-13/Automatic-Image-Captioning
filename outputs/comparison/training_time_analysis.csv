@@ -1,0 +1,5 @@
+model,scope,num_epochs,total_sec,mean_sec,median_sec,std_sec,min_sec,max_sec,iqr_sec
+CNN-LSTM,all_epochs,11,379.52,34.5,34.42,3.66,30.0,41.86,4.28
+CNN-LSTM,excluding_anomalous_epochs,11,379.52,34.5,34.42,3.66,30.0,41.86,4.28
+ViT-Transformer,all_epochs,30,9559.62,318.65,179.46,461.87,127.55,2672.99,168.08
+ViT-Transformer,excluding_anomalous_epochs,29,6886.63,237.47,178.36,127.11,127.55,620.54,168.07

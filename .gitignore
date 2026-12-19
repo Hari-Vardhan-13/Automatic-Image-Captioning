@@ -1,0 +1,84 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Raw datasets & heavy processed files (preserve small vocab.json for inference)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/vocab.json
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.dat
+
+# Large model checkpoints (distributed separately from source repository)
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Generated outputs (preserve README-referenced app screenshots & lightweight Phase 8 metrics)
+outputs/*
+!outputs/.gitkeep
+!outputs/app/
+outputs/app/*
+!outputs/app/screenshots/
+!outputs/app/screenshots/*.png
+!outputs/comparison/
+outputs/comparison/*
+!outputs/comparison/*.csv
+!outputs/comparison/*.json
+!outputs/comparison/*.md
+!outputs/comparison/caption_quality_comparison.png
+!outputs/comparison/validation_loss_comparison.png
+!outputs/comparison/quality_latency_tradeoff.png
+*.log
+*.tmp
+*.bak
+*~
+
+# Browser automation & local agent artifacts
+browser_evidence/
+browser_sandbox/
+
+# Credentials & local secrets
+.env
+.env.*
+kaggle.json
+.kaggle/
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/

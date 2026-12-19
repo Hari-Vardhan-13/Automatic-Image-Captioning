@@ -1,0 +1,80 @@
+# CNN + LSTM Baseline Configuration (ResNet50 Encoder + LSTM Decoder)
+# Vocabulary size is loaded dynamically from paths.vocab_path.
+# Hyperparameters below are initial Phase 5 defaults for RTX 2050 (4 GB VRAM).
+
+project:
+  name: "Automatic Image Caption Generation - CNN+LSTM"
+  seed: 42
+
+hardware:
+  device: "auto"
+  use_amp: true
+  num_workers: 0
+  pin_memory: true
+
+paths:
+  raw_data_dir: "data/raw/flickr8k"
+  processed_data_dir: "data/processed"
+  feature_cache_dir: "data/processed/features/resnet50"
+  vocab_path: "data/processed/vocab.json"
+  train_manifest: "data/processed/train_manifest.json"
+  val_manifest: "data/processed/val_manifest.json"
+  test_manifest: "data/processed/test_manifest.json"
+  checkpoints_dir: "checkpoints/cnn_lstm"
+  outputs_dir: "outputs"
+
+data:
+  dataset: "flickr8k"
+  image_size: 224
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  train_augmentation: false
+  min_word_freq: 3
+  max_caption_length: 40
+
+encoder:
+  backbone: "resnet50"
+  weights: "ImageNet"
+  pretrained: true
+  freeze_backbone: true
+  feature_dim: 2048
+
+decoder:
+  embed_dim: 256
+  hidden_dim: 512
+  num_layers: 1
+  dropout: 0.3
+
+loss:
+  label_smoothing: 0.0
+
+dataloader:
+  batch_size: 16
+  fallback_batch_size: 8
+  num_workers: 0
+  pin_memory: true
+
+training:
+  optimizer: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 30
+  batch_size: 16
+  fallback_batch_size: 8
+  grad_accum_steps: 2
+  grad_clip_norm: 1.0
+  early_stopping_patience: 5
+  use_amp: true
+  use_feature_cache: true
+  eval_bleu_every_n_epochs: 1
+  scheduler:
+    type: "ReduceLROnPlateau"
+    factor: 0.5
+    patience: 2
+
+decoding:
+  strategy: "beam"
+  beam_width: 3
+  max_gen_length: 30
+  length_penalty: 0.7

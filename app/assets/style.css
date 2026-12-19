@@ -1,0 +1,156 @@
+/* CaptionVision AI — Minimal ViT-Transformer AI Product Styling */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    max-width: 1120px;
+}
+
+/* Brand Hero Header */
+.cv-hero {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 5px solid #4F46E5;
+    border-radius: 14px;
+    padding: 1.2rem 1.45rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    animation: cvFadeIn 0.22s ease-out;
+}
+
+.cv-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.cv-hero-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4F46E5;
+    background: #EEF2FF;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+}
+
+.cv-status-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #166534;
+    background: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.cv-status-pill-cpu {
+    color: #3730A3;
+    background: #E0E7FF;
+    border-color: #C7D2FE;
+}
+
+.cv-hero-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+    line-height: 1.22;
+}
+
+.cv-hero-tagline {
+    font-size: 0.98rem;
+    color: #475569;
+    margin: 0.22rem 0 0 0;
+}
+
+/* Uploaded Image Info Strip */
+.cv-img-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
+    margin-bottom: 0.6rem;
+}
+
+.cv-img-meta-item {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    flex: 1 1 110px;
+}
+
+.cv-img-meta-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748B;
+}
+
+.cv-img-meta-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin-top: 0.1rem;
+}
+
+/* Prominent Caption Result Card */
+.cv-card {
+    background: #FFFFFF;
+    border: 1px solid #DDD6FE;
+    border-top: 5px solid #7C3AED;
+    border-radius: 14px;
+    padding: 1.35rem 1.45rem;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+    animation: cvFadeIn 0.22s ease-out;
+}
+
+.cv-card-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6D28D9;
+    margin-bottom: 0.55rem;
+}
+
+.cv-caption-text {
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.42;
+    margin: 0.15rem 0 0.85rem 0;
+}
+
+.cv-meta-pill {
+    display: inline-block;
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: #1E293B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 0.22rem 0.6rem;
+    border-radius: 7px;
+    margin-right: 0.38rem;
+    margin-bottom: 0.35rem;
+}
+
+@keyframes cvFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
