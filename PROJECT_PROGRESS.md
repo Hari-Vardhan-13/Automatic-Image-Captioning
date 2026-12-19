@@ -141,5 +141,9 @@
 - **Verification**:
   - Ran `git status` / tracked-file size verification and complete `pytest -v` regression suite (`47 passed`).
 
+- **GitHub Publication & Release (`v1.0.0`)**:
+  - Published source repository at `https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning` and release `v1.0.0` (`https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/tag/v1.0.0`) with pretrained checkpoint asset `best_model.pth` (`392,397,949` bytes, `SHA-256: 9bb674474dc7c386b6edecc3f7532fc8df0e39a1dead49733a1f267ef0913b39`).
+  - Updated `README.md`, `docs/DEPLOYMENT.md`, and `PROJECT_PROGRESS.md` with verified release download links, Windows PowerShell download commands, and SHA-256 verification steps.
+
 ## Project Status
-- **All 10 phases complete — ready for final user review and optional GitHub publishing.**
+- **All 10 phases complete — repository and `v1.0.0` pretrained checkpoint release published on GitHub.**

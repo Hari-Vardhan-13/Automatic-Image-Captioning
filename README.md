@@ -99,7 +99,10 @@ Detailed architectural notes are available in [docs/ARCHITECTURE.md](docs/ARCHIT
 ## Installation
 
 1. **Obtain the repository**:
-   - Clone from GitHub or download and extract the repository ZIP archive.
+   ```powershell
+   git clone https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning.git
+   ```
+   Or download and extract the source archive from [GitHub](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning).
 2. **Open the project directory**:
    ```powershell
    cd Automatic-Image-Captioning
@@ -128,7 +131,7 @@ Detailed architectural notes are available in [docs/ARCHITECTURE.md](docs/ARCHIT
    ```powershell
    pip install -r requirements.txt
    ```
-6. **Obtain and place the required trained model checkpoint** (see [Model Weights and Required Artifacts](#model-weights-and-required-artifacts)).
+6. **Download the trained model checkpoint** from [GitHub Release v1.0.0](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/tag/v1.0.0) into `checkpoints/vit_transformer/best_model.pth` (see [Model Weights and Required Artifacts](#model-weights-and-required-artifacts)).
 7. **Launch CaptionVision AI**:
    ```powershell
    python -m streamlit run app/streamlit_app.py
@@ -142,17 +145,33 @@ Trained `.pth` checkpoints are excluded from Git tracking due to GitHub file-siz
 
 | File | Purpose | Expected Size | Status in Git | Raw File SHA-256 (first 16) |
 | :--- | :--- | :---: | :--- | :--- |
-| `checkpoints/vit_transformer/best_model.pth` | Trained **Epoch 26** ViT-Transformer weights + config | `374.22 MB` (`392,397,949` B) | **Excluded** (must add locally) | `9bb674474dc7c386...` |
+| `checkpoints/vit_transformer/best_model.pth` | Trained **Epoch 26** ViT-Transformer weights + config | `374.22 MB` (`392,397,949` B) | **Release Asset** ([`v1.0.0`](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/tag/v1.0.0)) | `9bb674474dc7c386...` |
 | `data/processed/vocab.json` | `3,478`-token vocabulary (`<pad>=0..3`) | `115.6 KB` (`118,385` B) | **Included** (also reproducible via `prepare_data.py`) | `b5cb1477222901fa...` |
 | `configs/vit_transformer.yaml` | ViT-Transformer architecture & decoding config | `1.86 KB` (`1,901` B) | **Included** | `a22feda7ad977d00...` |
 | `configs/base.yaml` | Shared image size, normalization & seed config | `1.78 KB` (`1,824` B) | **Included** | `645b8ae21ba45d80...` |
 | `.streamlit/config.toml` | Streamlit theme, `15 MB` upload cap & server defaults | `204` B | **Included** | — |
 
 - **Vocabulary Fingerprint Verification**: At load time, `CaptionPredictor` verifies both `vocab_size == 3478` and the ordered vocabulary content fingerprint (`SHA-256: 6d249386b6b6a29b0bceac5b4d229ff0f8c512032135e53b41c1dd29dcb6e8fe`) embedded in `best_model.pth`.
-- **Distribution Status**: Pretrained weights have **not yet been published** externally. Before external users can run inference directly without training, `checkpoints/vit_transformer/best_model.pth` should be distributed separately via **GitHub Releases** or **Hugging Face Hub** (subject to maintainer approval and ImageNet/Flickr8k terms), and placed at:
-  ```text
-  checkpoints/vit_transformer/best_model.pth
-  ```
+- **Pretrained Checkpoint Download**: Download [`best_model.pth`](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/download/v1.0.0/best_model.pth) (`374.22 MB` / `392,397,949` bytes) from [GitHub Release v1.0.0](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/tag/v1.0.0) directly into `checkpoints/vit_transformer/best_model.pth`:
+  - **Windows (PowerShell)**:
+    ```powershell
+    New-Item -ItemType Directory -Force -Path checkpoints\vit_transformer | Out-Null
+    Invoke-WebRequest -Uri "https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/download/v1.0.0/best_model.pth" -OutFile "checkpoints\vit_transformer\best_model.pth"
+    ```
+  - **macOS / Linux (`bash`/`zsh`, *untested independently*)**:
+    ```bash
+    mkdir -p checkpoints/vit_transformer
+    curl -L -o checkpoints/vit_transformer/best_model.pth https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/download/v1.0.0/best_model.pth
+    ```
+- **SHA-256 Checksum Verification**: Verify file integrity against the published release digest (`9bb674474dc7c386b6edecc3f7532fc8df0e39a1dead49733a1f267ef0913b39`):
+  - **Windows (PowerShell)**:
+    ```powershell
+    (Get-FileHash "checkpoints\vit_transformer\best_model.pth" -Algorithm SHA256).Hash -eq "9BB674474DC7C386B6EDECC3F7532FC8DF0E39A1DEAD49733A1F267EF0913B39"
+    ```
+  - **macOS / Linux (`bash`/`zsh`, *untested independently*)**:
+    ```bash
+    echo "9bb674474dc7c386b6edecc3f7532fc8df0e39a1dead49733a1f267ef0913b39  checkpoints/vit_transformer/best_model.pth" | sha256sum -c -
+    ```
 - **Alternative (CLI / Single-Image Script)**: Once placed, you can also run offline CLI inference:
   ```powershell
   python -m scripts.predict_caption --arch vit_transformer --checkpoint checkpoints/vit_transformer/best_model.pth --image path/to/image.jpg --method beam --beam-width 3
@@ -181,7 +200,7 @@ python -m streamlit run app/streamlit_app.py
 | Symptom | Likely Cause | Resolution |
 | :--- | :--- | :--- |
 | `ModuleNotFoundError` (`torch`, `streamlit`, etc.) | Wrong Python interpreter or incomplete install | Activate `.venv` (or run `.\.venv\Scripts\python.exe -m ...`) and re-run `pip install -r requirements.txt`. |
-| `Trained ViT-Transformer checkpoint missing` | Checkpoint not placed locally | Place the Epoch 26 checkpoint at `checkpoints/vit_transformer/best_model.pth` (or train via [docs/TRAINING.md](docs/TRAINING.md)). |
+| `Trained ViT-Transformer checkpoint missing` | Checkpoint not downloaded locally | Download [`best_model.pth`](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/download/v1.0.0/best_model.pth) from [Release v1.0.0](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/tag/v1.0.0) into `checkpoints/vit_transformer/best_model.pth` (or train via [docs/TRAINING.md](docs/TRAINING.md)). |
 | `Vocabulary file missing` or `SHA-256 mismatch` | Missing or mismatched `vocab.json` | Restore `data/processed/vocab.json` from the repository or regenerate with `python -m scripts.prepare_data`. |
 | Banner shows `CPU Mode (CUDA Unavailable)` | CPU-only PyTorch installed or no NVIDIA driver | Normal behavior—inference runs cleanly on CPU. Install `+cu126` PyTorch wheels if an NVIDIA GPU is present. |
 | `Port 8501 is already in use` | Another Streamlit process is running | Pass `--server.port 8502` or stop the existing Streamlit process. |
@@ -249,7 +268,31 @@ python -m scripts.compare_models --output-dir outputs/comparison
 *(Note: METEOR scoring requires NLTK `wordnet` and `omw-1.4`, installable via `python -m nltk.downloader wordnet omw-1.4`.)*
 
 ---
+## Download Pretrained Model
 
+CaptionVision AI provides a pretrained ViT-Transformer checkpoint for image caption generation without requiring model retraining.
+
+**[Download best_model.pth (374.22 MiB)](https://github.com/Hari-Vardhan-13/Automatic-Image-Captioning/releases/download/v1.0.0/best_model.pth)**
+
+| Model information | Details |
+|---|---|
+| Architecture | ViT-B/16 + Transformer Decoder |
+| Training dataset | Flickr8k |
+| Best epoch | 26 |
+| Vocabulary size | 3,478 |
+| BLEU-4 | 23.23% |
+| METEOR | 42.95% |
+| ROUGE-L | 46.56% |
+
+Place the downloaded checkpoint at:
+
+`checkpoints/vit_transformer/best_model.pth`
+
+After installing the required dependencies, launch the Streamlit application:
+
+`python -m streamlit run app/streamlit_app.py`
+
+No training dataset or model retraining is required for inference.
 ## Project Structure
 
 ```text
